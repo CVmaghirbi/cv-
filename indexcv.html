@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CVMaghribi - Crée ton CV en ligne en 1 minute</title>
+  <meta name="description" content="Crée gratuitement ton CV professionnel en ligne en moins d'une minute avec CVMaghribi. Télécharge ton CV PDF prêt à envoyer sans inscription !">
+  <meta name="keywords" content="CV, CV en ligne, générateur de CV, CV PDF gratuit, modèle CV, CV Maroc, créer CV, télécharger CV, design CV">
+  <meta name="author" content="CVMaghribi">
+  <meta name="robots" content="index, follow">
+
+  <!-- Social preview -->
+  <meta property="og:title" content="CVMaghribi - Crée ton CV en ligne en 1 minute">
+  <meta property="og:description" content="Choisis ton modèle, remplis tes infos, et télécharge ton CV PDF gratuitement. Simple, rapide et sans inscription.">
+  <meta property="og:image" content="https://i.imgur.com/VYzZT7m.png">
+  <meta property="og:url" content="https://cvmaghribi.com">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: #f0f4f8; color: #2c3e50; }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    header {
+      background: #145374; color: white; padding: 20px 50px;
+      display: flex; justify-content: space-between; align-items: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      animation: fadeInUp 0.6s ease-in-out;
+    }
+    header img.logo {
+      height: 80px;
+    }
+    header button {
+      padding: 12px 24px; background: #70a1ff; color: white;
+      border: none; border-radius: 6px; font-weight: bold;
+      cursor: pointer; transition: 0.3s; font-size: 16px;
+    }
+    header button:hover { background: #4a89dc; transform: scale(1.05); }
+
+    .hero {
+      background: linear-gradient(to right, #145374, #5588a3);
+      color: white; padding: 100px 30px; text-align: center;
+      animation: fadeInUp 0.8s ease-in-out;
+    }
+    .hero h2 { font-size: 40px; margin-bottom: 20px; }
+    .hero p { font-size: 18px; margin-bottom: 30px; }
+    .hero a {
+      padding: 14px 28px; background: #70a1ff; color: white;
+      text-decoration: none; font-weight: bold; border-radius: 8px;
+      font-size: 18px; transition: 0.3s;
+    }
+    .hero a:hover { background: #4a89dc; transform: scale(1.05); }
+
+    .features {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px; padding: 60px 50px; background: #ffffff;
+      text-align: center;
+      animation: fadeInUp 1s ease-in-out;
+    }
+    .features div {
+      padding: 20px; background: #e3efff;
+      border-radius: 12px; box-shadow: 0 0 10px rgba(0,0,0,0.04);
+      transition: transform 0.3s ease;
+    }
+    .features div:hover {
+      transform: translateY(-8px);
+    }
+    .features h3 { color: #145374; margin-bottom: 10px; }
+
+    .preview {
+      background: #dcebf7; padding: 60px 30px; text-align: center;
+      animation: fadeInUp 1.2s ease-in-out;
+    }
+    .preview img {
+      width: 80%; max-width: 700px;
+      border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+    .preview img:hover {
+      transform: scale(1.02);
+    }
+
+    footer {
+      background: #145374; color: white; padding: 30px; text-align: center;
+      animation: fadeInUp 1.4s ease-in-out;
+    }
+    footer p { margin: 8px 0; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="LOGO1.png" alt="Logo CVMaghribi" class="logo" />
+   <button onclick="window.location.href='cv.html'">Créer mon CV</button>
+
+  </header>
+
+  <section class="hero">
+    <h2>Crée ton CV professionnel en 1 minute</h2>
+    <p>Choisis un modèle, remplis tes infos, et télécharge ton CV PDF gratuitement.</p>
+    <a href="cv.html">Commencer maintenant</a>
+  </section>
+
+  <section class="features" id="features" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; padding: 60px 50px; background: #ffffff; text-align: center;">
+  <div>
+    <img src="cv.png" alt="Modèles Pro" style="width:60px; margin-bottom: 10px;">
+    <h3>📄 Modèles Pro</h3>
+    <p>Des designs modernes et classiques adaptés aux recruteurs.</p>
+  </div>
+  <div>
+    <img src="facile.png" alt="Facile à utiliser" style="width:60px; margin-bottom: 10px;">
+    <h3>💻 Facile à utiliser</h3>
+    <p>Sans inscription, sans stress. Simple et rapide.</p>
+  </div>
+  <div>
+    <img src="pdf.png" alt="Téléchargement PDF" style="width:60px; margin-bottom: 10px;">
+    <h3>📥 Téléchargement PDF</h3>
+    <p>Obtiens ton CV prêt à envoyer en un clic.</p>
+  </div>
+  <div>
+    <img src="free.png" alt="Gratuit" style="width:60px; margin-bottom: 10px;">
+    <h3>🆓 Gratuit à 100%</h3>
+    <p>Aucun paiement, aucune publicité. Juste ton CV.</p>
+  </div>
+</section>
+
+
+  <section class="preview">
+    <h2>Aperçu du générateur</h2>
+    <img src="APRC.png" alt="aperçu CV" />
+  </section>
+
+  <footer>
+    <p>&copy; 2025 CVMaghribi. Tous droits réservés.</p>
+    <p>Made with ❤️ in Maroc</p>
+  </footer>
+</body>
+</html>

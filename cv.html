@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CVMaghribi | Crée ton CV en 1 minute</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body { margin: 0; padding: 0; background: #f2f4f8; }
+    .container { display: flex; flex-direction: row; min-height: 100vh; }
+
+    .form {
+      width: 35%; background: linear-gradient(180deg, #ffffff, #f9fbfc);
+      padding: 30px; overflow-y: auto;
+      box-shadow: 0 0 15px rgba(0,0,0,0.05);
+    }
+    .form h2 { color: #274472; margin-bottom: 20px; text-align: center; }
+    .form label { display: block; margin-top: 15px; font-weight: bold; color: #555; }
+    .form input, .form textarea, .form select {
+      width: 100%; padding: 10px; margin-top: 5px;
+      border: 1px solid #ccc; border-radius: 6px;
+      background: #ffffff;
+    }
+    .form button {
+      margin-top: 30px; width: 100%; padding: 12px;
+      background: #274472; color: white;
+      border: none; border-radius: 8px;
+      font-size: 16px; font-weight: bold; cursor: pointer;
+      transition: 0.3s;
+    }
+    .form button:hover { background: #1b2f55; }
+
+    .preview-container {
+      width: 65%; padding: 40px; background: #dde6ed;
+      overflow-y: auto; display: flex; justify-content: center; align-items: flex-start;
+    }
+    .cv-preview {
+      width: 595px;
+      background: white; padding: 40px 50px;
+      border-radius: 16px; box-shadow: 0 0 25px rgba(0,0,0,0.1);
+      display: flex; flex-direction: column; position: relative;
+    }
+    .cv-preview.template-1::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 12px;
+      background: linear-gradient(to bottom, #274472, #41729f);
+      border-top-left-radius: 16px; border-bottom-left-radius: 16px;
+    }
+    .cv-preview.template-2::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 10px;
+      background: linear-gradient(to right, #1b6ca8, #55a8d5);
+      border-top-left-radius: 16px; border-top-right-radius: 16px;
+    }
+
+    .cv-header {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 2px solid #274472; padding-bottom: 10px;
+    }
+    .cv-header .left { display: flex; align-items: center; gap: 20px; }
+    .cv-photo {
+      width: 90px; height: 90px; border-radius: 50%;
+      object-fit: cover; border: 3px solid #41729f;
+    }
+    .cv-name {
+      font-size: 30px; font-weight: 700; color: #274472;
+    }
+    .cv-contact p {
+      margin: 4px 0; color: #333; font-size: 14px;
+    }
+
+    .section {
+      margin-top: 25px;
+    }
+    .section h3 {
+      color: #1b2f55; margin-bottom: 10px;
+      border-bottom: 2px solid #ccc; padding-bottom: 6px;
+      font-size: 18px; text-transform: uppercase;
+    }
+    .section p {
+      margin: 6px 0; color: #444; white-space: pre-line; line-height: 1.6; font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="form">
+    <h2>Informations personnelles</h2>
+
+    <label>Choisir un modèle</label>
+    <select id="templateSelect" onchange="changeTemplate()">
+      <option value="template-1">Modèle classique</option>
+      <option value="template-2">Modèle moderne</option>
+    </select>
+
+    <label>Photo de profil</label>
+    <input type="file" id="photoInput" accept="image/*" onchange="loadImage(event)" />
+
+    <label>Nom complet</label>
+    <input type="text" id="fullName" oninput="updateCV()" />
+
+    <label>Email</label>
+    <input type="email" id="email" oninput="updateCV()" />
+
+    <label>Téléphone</label>
+    <input type="text" id="phone" oninput="updateCV()" />
+
+    <label>Objectif professionnel</label>
+    <textarea id="objective" rows="3" oninput="updateCV()"></textarea>
+
+    <label>Compétences</label>
+    <textarea id="skills" rows="3" oninput="updateCV()"></textarea>
+
+    <label>Expérience professionnelle</label>
+    <textarea id="experience" rows="5" oninput="updateCV()"></textarea>
+
+    <label>Formation</label>
+    <textarea id="education" rows="4" oninput="updateCV()"></textarea>
+
+    <label>Langues</label>
+    <textarea id="languages" rows="2" oninput="updateCV()"></textarea>
+
+    <label>Références</label>
+    <textarea id="references" rows="2" oninput="updateCV()"></textarea>
+
+    <button onclick="downloadPDF()">📥 Télécharger mon CV</button>
+  </div>
+
+  <div class="preview-container">
+    <div id="cv" class="cv-preview template-1">
+      <div>
+        <div class="cv-header">
+          <div class="left">
+            <img id="cvPhoto" class="cv-photo" src="https://via.placeholder.com/90" alt="Photo" />
+            <div class="cv-name" id="cvName">Nom Prénom</div>
+          </div>
+        </div>
+        <div class="cv-contact">
+          <p id="cvEmail">email@example.com</p>
+          <p id="cvPhone">+33 6 00 00 00 00</p>
+        </div>
+
+        <div class="section">
+          <h3>Objectif professionnel</h3>
+          <p id="cvObjective">---</p>
+        </div>
+
+        <div class="section">
+          <h3>Compétences</h3>
+          <p id="cvSkills">---</p>
+        </div>
+
+        <div class="section">
+          <h3>Expérience professionnelle</h3>
+          <p id="cvExperience">---</p>
+        </div>
+
+        <div class="section">
+          <h3>Formation</h3>
+          <p id="cvEducation">---</p>
+        </div>
+
+        <div class="section">
+          <h3>Langues</h3>
+          <p id="cvLanguages">---</p>
+        </div>
+
+        <div class="section">
+          <h3>Références</h3>
+          <p id="cvReferences">---</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function updateCV() {
+    document.getElementById('cvName').innerText = document.getElementById('fullName').value || 'Nom Prénom';
+    document.getElementById('cvEmail').innerText = document.getElementById('email').value || 'email@example.com';
+    document.getElementById('cvPhone').innerText = document.getElementById('phone').value || '+33 6 00 00 00 00';
+    document.getElementById('cvObjective').innerText = document.getElementById('objective').value || '---';
+    document.getElementById('cvSkills').innerText = document.getElementById('skills').value || '---';
+    document.getElementById('cvExperience').innerText = document.getElementById('experience').value || '---';
+    document.getElementById('cvEducation').innerText = document.getElementById('education').value || '---';
+    document.getElementById('cvLanguages').innerText = document.getElementById('languages').value || '---';
+    document.getElementById('cvReferences').innerText = document.getElementById('references').value || '---';
+  }
+
+  function loadImage(event) {
+    const reader = new FileReader();
+    reader.onload = function(){
+      const img = document.getElementById('cvPhoto');
+      img.src = reader.result;
+    }
+    reader.readAsDataURL(event.target.files[0]);
+  }
+
+  function changeTemplate() {
+    const template = document.getElementById('templateSelect').value;
+    const cv = document.getElementById('cv');
+    cv.className = 'cv-preview ' + template;
+  }
+
+  function downloadPDF() {
+    updateCV();
+    setTimeout(() => {
+      const element = document.getElementById("cv");
+      html2pdf().set({
+        margin: 0,
+        filename: 'mon_cv.pdf',
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 3, scrollY: 0, useCORS: true },
+        jsPDF: { unit: 'pt', format: [595.28, 841.89], orientation: 'portrait' }
+      }).from(element).save();
+    }, 600);
+  }
+</script>
+</body>
+</html>
